@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotchCalm — Sleep &amp; Focus Notched Sound Care</title>
+  <meta name="description" content="NotchCalm — Non-medical notched soundscape tool for calm sleep and focus on iPhone, iPad, and Mac." />
+  <style>
+    :root {
+      --bg: #EBF0EC;
+      --card: #F7F9F7;
+      --recessed: #E1E7E2;
+      --soft-fill: #D0DFD5;
+      --accent: #487566;
+      --on-accent: #F9FBF9;
+      --text-1: #25302C;
+      --text-2: #5D6C66;
+      --text-3: #83918B;
+      --shadow: 0 12px 32px rgba(37, 48, 44, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #191E2B;
+        --card: #22293A;
+        --recessed: #2B3448;
+        --soft-fill: #34415C;
+        --accent: #8BA8D0;
+        --on-accent: #131824;
+        --text-1: #EAE7E1;
+        --text-2: #9BA5B8;
+        --text-3: #6C768A;
+        --shadow: 0 14px 36px rgba(8, 12, 20, 0.28);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 22px 72px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 44px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-1);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .halo-dot {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent) 36%, var(--soft-fill) 37%, var(--soft-fill) 68%, transparent 70%);
+      flex-shrink: 0;
+    }
+    .lang-bar {
+      display: inline-flex;
+      background: var(--recessed);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--on-accent);
+    }
+    .hero {
+      background: var(--card);
+      border-radius: 28px;
+      padding: 44px 36px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--soft-fill);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.45rem);
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-2);
+      margin-bottom: 28px;
+      max-width: 60ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: opacity 0.2s ease, transform 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--on-accent); }
+    .btn-soft { background: var(--recessed); color: var(--text-1); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 22px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      font-size: 0.93rem;
+      color: var(--text-2);
+    }
+    .notice {
+      background: var(--recessed);
+      border-radius: 20px;
+      padding: 22px 24px;
+      font-size: 0.9rem;
+      color: var(--text-2);
+      margin-bottom: 36px;
+    }
+    .notice strong { color: var(--text-1); display: block; margin-bottom: 6px; }
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-3);
+      padding: 0 4px;
+    }
+    footer nav { display: flex; gap: 18px; }
+    footer a { color: var(--text-2); text-decoration: none; font-weight: 500; }
+    footer a:hover { color: var(--accent); }
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+    span[data-lang].show, a[data-lang].show { display: inline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <span class="halo-dot" aria-hidden="true"></span>
+        <span>NotchCalm</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-set-lang="ko">한국어</button>
+        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="ja">日本語</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="badge" data-lang="ko">iPhone · iPad · Mac · 비의료 수면·집중 사운드 도구</div>
+        <div class="badge" data-lang="en">iPhone · iPad · Mac · Non-Medical Sleep &amp; Focus Sound Tool</div>
+        <div class="badge" data-lang="ja">iPhone · iPad · Mac · 非医療の睡眠・集中サウンドツール</div>
+
+        <h1 data-lang="ko">내 귀에 거슬리는 높이만<br>부드럽게 덜어낸 휴식 사운드</h1>
+        <h1 data-lang="en">Rest your ears in softer,<br>personalized notched sound.</h1>
+        <h1 data-lang="ja">耳に障る高さだけを<br>そっと和らげた休息サウンド</h1>
+
+        <p class="lead" data-lang="ko">
+          NotchCalm은 10초 소리 결 셀프 체크와 옥타브 검증 주파수 찾기를 통해 좌·우 귀에 예민한 1옥타브 대역만 조용히 낮춘 8차 노치 사운드스케이프를 제공합니다. 회원가입이나 서버 전송 없이 100% 기기 안에서 작동합니다.
+        </p>
+        <p class="lead" data-lang="en">
+          Start with an honest 10-second sound-texture self-check, enter your perceived Hz directly with 3-step octave verification, and unwind with dual-ear 8th-order notched soundscapes. 100% on-device with zero sign-up.
+        </p>
+        <p class="lead" data-lang="ja">
+          10秒の音質セルフチェックとオクターブ比較による周波数合わせで、左右それぞれの耳に気になる1オクターブ帯域だけを静かに抑えた8次ノッチサウンドをお届けします。アカウント登録不要・100%端末内で完結します。
+        </p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="./support.html">
+            <span data-lang="ko">고객지원 및 자주 묻는 질문</span>
+            <span data-lang="en">Support &amp; FAQ</span>
+            <span data-lang="ja">サポート・よくある質問</span>
+          </a>
+          <a class="btn btn-soft" href="./privacy.html">
+            <span data-lang="ko">개인정보처리방침</span>
+            <span data-lang="en">Privacy Policy</span>
+            <span data-lang="ja">プライバシーポリシー</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card">
+          <h2 data-lang="ko">10초 소리 결 셀프 체크</h2>
+          <h2 data-lang="en">10-Second Honest Self-Check</h2>
+          <h2 data-lang="ja">10秒の正直なセルフチェック</h2>
+          <p data-lang="ko">단일음(삐—)과 넓은 잡음 결(쉬—)을 5초씩 낮은 음량으로 비교해, 노치 필터가 잘 맞는지 먼저 확인합니다.</p>
+          <p data-lang="en">Compare a gentle 5s tone and 5s wide rain texture on launch so NotchCalm starts in the mode that genuinely fits your ears.</p>
+          <p data-lang="ja">単一音と広い雨音タイプを5秒ずつ聴き比べ、ノッチ処理が合うか穏やかな原音モードが合うかを最初に確認します。</p>
+        </article>
+
+        <article class="card">
+          <h2 data-lang="ko">숫자 직접 입력 &amp; 옥타브 비교</h2>
+          <h2 data-lang="en">Direct Hz Input &amp; Octave Check</h2>
+          <h2 data-lang="ja">数字の直接入力＆オクターブ比較</h2>
+          <p data-lang="ko">주파수 숫자를 눌러 바로 타이핑하고, 0.5× / 1× / 2× 옥타브를 번갈아 들으며 좌·우 귀를 독립 설정합니다.</p>
+          <p data-lang="en">Tap the Hz readout to type directly, compare 0.5× / 1× / 2× octaves calmly, and configure Left and Right ears independently.</p>
+          <p data-lang="ja">周波数の数字をタップして直接入力し、0.5× / 1× / 2× の高さを聴き比べながら左右の耳を個別に設定できます。</p>
+        </article>
+
+        <article class="card">
+          <h2 data-lang="ko">90초 소프트 종료 &amp; 온디바이스</h2>
+          <h2 data-lang="en">90s Bedtime Fade &amp; On-Device</h2>
+          <h2 data-lang="ja">90秒フェード停止＆完全オフライン</h2>
+          <p data-lang="ko">갑작스러운 정적 없이 90초 동안 서서히 줄어들며, 모든 오디오 DSP는 Apple AVAudioEngine으로 기기 내에서 처리됩니다.</p>
+          <p data-lang="en">Taper smoothly to silence over 90 seconds from the app or Lock Screen. All DSP runs locally via Apple AVAudioEngine.</p>
+          <p data-lang="ja">急に音が途切れないよう90秒かけて静かに停止。すべての音声処理は Apple AVAudioEngine で端末内のみで実行されます。</p>
+        </article>
+      </section>
+
+      <aside class="notice">
+        <strong data-lang="ko">비의료 웰니스 도구 고지</strong>
+        <strong data-lang="en">Non-Medical Wellness Notice</strong>
+        <strong data-lang="ja">非医療ウェルネスツールに関するご案内</strong>
+        <p data-lang="ko">NotchCalm은 질병을 진단·치료·완치·예방하는 의료기기가 아니며, 편안한 수면과 집중을 돕는 비의료 사운드 도구입니다. 갑작스러운 청력 저하, 심장 박동과 같은 맥박성 소리, 어지럼증 또는 귀 통증이 있다면 즉시 사용을 중단하고 이비인후과 전문의와 상담하세요.</p>
+        <p data-lang="en">NotchCalm is a non-medical wellness audio tool designed to support comfortable listening, focus, and sleep relaxation. It is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. If you experience sudden hearing loss, pulsatile sound synced with your heartbeat, dizziness, or ear pain, stop using audio apps and consult an ENT physician promptly.</p>
+        <p data-lang="ja">NotchCalmは疾病の診断・治療・治癒・予防を目的とした医療機器ではなく、快適な睡眠と集中を支える非医療サウンドツールです。急な聴力低下、脈拍に連動する音、めまい、耳の痛みがある場合は直ちに使用を中止し、耳鼻咽喉科の専門医にご相談ください。</p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>© 2026 NotchCalm · Kwon Geun Park</span>
+      <nav>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./support.html">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple EULA</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const supported = ["ko", "en", "ja"];
+      const params = new URLSearchParams(window.location.search);
+      const saved = localStorage.getItem("notchcalm_docs_lang");
+      const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+      let current = params.get("lang") || saved || (supported.includes(browser) ? browser : "en");
+      if (!supported.includes(current)) current = "en";
+
+      function apply(lang) {
+        current = lang;
+        localStorage.setItem("notchcalm_docs_lang", lang);
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("show", el.getAttribute("data-lang") === lang);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+      }
+
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-set-lang")); });
+      });
+      apply(current);
+    })();
+  </script>
+</body>
+</html>

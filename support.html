@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NotchCalm — Support &amp; FAQ / 고객지원 / サポート</title>
+  <style>
+    :root {
+      --bg: #EBF0EC;
+      --card: #F7F9F7;
+      --recessed: #E1E7E2;
+      --soft-fill: #D0DFD5;
+      --accent: #487566;
+      --on-accent: #F9FBF9;
+      --text-1: #25302C;
+      --text-2: #5D6C66;
+      --text-3: #83918B;
+      --shadow: 0 12px 32px rgba(37, 48, 44, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #191E2B;
+        --card: #22293A;
+        --recessed: #2B3448;
+        --soft-fill: #34415C;
+        --accent: #8BA8D0;
+        --on-accent: #131824;
+        --text-1: #EAE7E1;
+        --text-2: #9BA5B8;
+        --text-3: #6C768A;
+        --shadow: 0 14px 36px rgba(8, 12, 20, 0.28);
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Hiragino Sans", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text-1);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 36px 22px 72px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px; margin-bottom: 36px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      color: var(--text-1); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.02em;
+    }
+    .halo-dot {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: radial-gradient(circle, var(--accent) 0%, var(--accent) 36%, var(--soft-fill) 37%, var(--soft-fill) 68%, transparent 70%);
+    }
+    .lang-bar {
+      display: inline-flex; background: var(--recessed); padding: 4px; border-radius: 999px; gap: 4px;
+    }
+    .lang-btn {
+      border: none; background: transparent; color: var(--text-2); padding: 6px 14px;
+      border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--accent); color: var(--on-accent); }
+    .doc {
+      background: var(--card); border-radius: 28px; padding: 40px 34px; box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .pill {
+      display: inline-block; background: var(--soft-fill); color: var(--accent);
+      font-size: 0.82rem; font-weight: 600; padding: 5px 13px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: 1.9rem; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .intro { color: var(--text-2); margin-bottom: 28px; font-size: 0.98rem; }
+    .faq-item {
+      background: var(--recessed); border-radius: 20px; padding: 22px 24px; margin-bottom: 14px;
+    }
+    .faq-item h2 { font-size: 1.03rem; margin-bottom: 8px; color: var(--text-1); }
+    .faq-item p { font-size: 0.94rem; color: var(--text-2); }
+    .contact-box {
+      background: var(--soft-fill); border-radius: 22px; padding: 26px 26px; margin-top: 24px;
+    }
+    .contact-box h2 { font-size: 1.08rem; margin-bottom: 8px; color: var(--text-1); }
+    .contact-box p { font-size: 0.94rem; color: var(--text-2); margin-bottom: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; padding: 11px 22px; border-radius: 999px;
+      background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: 0.92rem;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.92; }
+    footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 12px; font-size: 0.88rem; color: var(--text-3); padding: 0 4px;
+    }
+    footer nav { display: flex; gap: 18px; }
+    footer a { color: var(--text-2); text-decoration: none; }
+    footer a:hover { color: var(--accent); }
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./index.html">
+        <span class="halo-dot" aria-hidden="true"></span>
+        <span>NotchCalm</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button class="lang-btn" data-set-lang="ko">한국어</button>
+        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="ja">日本語</button>
+      </div>
+    </header>
+
+    <section class="doc" data-lang="ko">
+      <div class="pill">NotchCalm 고객지원 · FAQ</div>
+      <h1>자주 묻는 질문 및 이용 안내</h1>
+      <p class="intro">편안하고 안전한 청취와 구독 관리를 위한 핵심 안내입니다.</p>
+
+      <div class="faq-item">
+        <h2>1. 온보딩 10초 소리 결 셀프 체크는 무엇인가요?</h2>
+        <p>노치 사운드는 '삐—' 하는 단일음(톤)에 가장 잘 어울리며, '쉬—' 하는 넓은 잡음 결에는 억지로 노치를 적용하기보다 부드러운 원음 핑크/브라운 사운드가 더 편안할 수 있습니다. 첫 실행 시 5초씩 낮은 음량으로 비교해 내 귀에 맞는 시작 모드를 정직하게 안내해 드립니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>2. 적정 볼륨과 안전한 청취 가이드는 어떻게 되나요?</h2>
+        <p>소리를 완전히 덮어 버릴 정도로 크게 틀지 마시고, 주변 소리와 자연스럽게 섞이는 편안한 낮은 볼륨(대화 소리 이하)으로 청취하세요. 잠들기 전에는 90초 소프트 종료 기능을 사용하면 갑작스러운 정적 없이 부드럽게 멈춥니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>3. Apple ID 구독 해지 및 구매 복원은 어떻게 하나요?</h2>
+        <p><strong>구독 관리/해지:</strong> iPhone/iPad의 <em>설정 &gt; Apple 계정(상단 이름) &gt; 구독 &gt; NotchCalm</em>에서 언제든 무료체험 취소 또는 플랜 변경이 가능합니다. 14일 무료체험 종료 24시간 전까지 취소하면 요금이 청구되지 않습니다.<br>
+        <strong>구매 복원:</strong> 기기를 변경했거나 재설치한 경우 앱 내 Pro 화면 또는 상단 메뉴의 <em>구매 복원(Restore Purchases)</em> 버튼을 누르면 동일한 Apple 계정으로 즉시 복원됩니다.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>4. 이비인후과 진료가 필요한 경우 (비의료 고지)</h2>
+        <p>NotchCalm은 수면·집중을 돕는 비의료 웰니스 도구이며 의료기기가 아닙니다. 갑작스러운 청력 저하, 심장 박동에 맞춰 울리는 소리, 어지럼증, 귀 통증이나 분비물이 동반되는 경우 앱 사용을 중단하고 반드시 이비인후과 전문의의 진료를 받으세요.</p>
+      </div>
+
+      <div class="contact-box">
+        <h2>직접 문의하기</h2>
+        <p>앱 사용 중 불편한 점이나 기능 제안이 있다면 언제든 이메일로 알려주세요. 보통 1~2영업일 이내에 답변드립니다.</p>
+        <a class="btn" href="mailto:yobkwon@icloud.com?subject=NotchCalm%20Support">yobkwon@icloud.com 으로 메일 보내기</a>
+      </div>
+    </section>
+
+    <section class="doc" data-lang="en">
+      <div class="pill">NotchCalm Support · FAQ</div>
+      <h1>Support &amp; Frequently Asked Questions</h1>
+      <p class="intro">Everything you need for safe, comfortable listening and subscription management.</p>
+
+      <div class="faq-item">
+        <h2>1. What is the 10-second sound-texture self-check?</h2>
+        <p>Notched sound filtering is best suited for single-pitch tonal ringing ("Beee—"). If your perceived sound feels more like a wide hiss or rushing noise ("Shhh—"), a gentle un-notched Pink or Brown soundscape often feels more comfortable. During onboarding, you audition two quiet 5-second samples so NotchCalm recommends the right starting mode honestly.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>2. What is the recommended listening volume?</h2>
+        <p>Keep the volume comfortably low—never loud enough to strain your ears or drown out normal conversation. Before sleep, use the 90-second Soft Stop (in-app or from the Lock Screen) so audio fades smoothly without an abrupt cutoff.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>3. How do I cancel a subscription or restore purchases?</h2>
+        <p><strong>Manage or Cancel:</strong> Open iOS <em>Settings &gt; Apple Account &gt; Subscriptions &gt; NotchCalm</em> (or App Store Account Settings on Mac). Cancel at least 24 hours before the 14-day free trial ends to avoid renewal charges.<br>
+        <strong>Restore Purchases:</strong> On a new device or after reinstalling, tap <em>Restore Purchases</em> on the NotchCalm Pro screen or toolbar menu while signed into the same Apple Account.</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>4. When to consult an ENT physician (Non-Medical Notice)</h2>
+        <p>NotchCalm is a non-medical wellness audio tool and does not diagnose, treat, cure, or prevent tinnitus or any medical condition. If you experience sudden hearing loss, pulsing sound synchronized with your heartbeat, dizziness/vertigo, or ear pain, stop using audio apps and consult an ENT specialist promptly.</p>
+      </div>
+
+      <div class="contact-box">
+        <h2>Contact Support</h2>
+        <p>Have a question, bug report, or feedback? Reach out anytime—we typically reply within 1–2 business days.</p>
+        <a class="btn" href="mailto:yobkwon@icloud.com?subject=NotchCalm%20Support">Email yobkwon@icloud.com</a>
+      </div>
+    </section>
+
+    <section class="doc" data-lang="ja">
+      <div class="pill">NotchCalm サポート · よくある質問</div>
+      <h1>サポート・ご利用案内</h1>
+      <p class="intro">快適で安全なリスニングとサブスクリプション管理のためのご案内です。</p>
+
+      <div class="faq-item">
+        <h2>1. オンボーディングの10秒セルフチェックとは何ですか？</h2>
+        <p>ノッチ処理は「キーン・ピー」といった単一音（トーン）に適しています。「シャー」という広い雑音タイプの場合は、無理にノッチをかけず穏やかな原音ピンク・ブラウンノイズの方が心地よいことがあります。初回起動時に小さな音量で5秒ずつ聴き比べ、最適な初期設定をご案内します。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>2. 適切な音量と安全な使い方は？</h2>
+        <p>耳に負担をかけない会話音量以下の小さな音量でお聴きください。就寝前には90秒ソフト停止（アプリ内またはロック画面）を使うと、急に無音にならず穏やかに停止します。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>3. Apple Account での解約・購入復元方法は？</h2>
+        <p><strong>解約・プラン変更:</strong> iPhone/iPad の <em>設定 &gt; Apple Account &gt; サブスクリプション &gt; NotchCalm</em> からいつでも手続きできます。14日間無料体験の終了24時間前までに解約すれば料金は発生しません。<br>
+        <strong>購入の復元:</strong> 機種変更や再インストール時は、同じ Apple Account でサインインした状態でアプリ内の <em>購入を復元（Restore Purchases）</em> をタップしてください。</p>
+      </div>
+
+      <div class="faq-item">
+        <h2>4. 耳鼻咽喉科の受診をおすすめする場合（非医療のご案内）</h2>
+        <p>NotchCalmは睡眠や集中を支える非医療ウェルネスツールであり、医療機器ではありません。急な聴力低下、脈拍に連動する音、めまい、耳の痛みがある場合は直ちに使用を中止し、耳鼻咽喉科の専門医を受診してください。</p>
+      </div>
+
+      <div class="contact-box">
+        <h2>お問い合わせ</h2>
+        <p>ご不明点や不具合のご報告は下記メールアドレスまでお気軽にご連絡ください（通常1〜2営業日以内に返信いたします）。</p>
+        <a class="btn" href="mailto:yobkwon@icloud.com?subject=NotchCalm%20Support">yobkwon@icloud.com へメールを送る</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 NotchCalm · Kwon Geun Park</span>
+      <nav>
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">Apple EULA</a>
+      </nav>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const supported = ["ko", "en", "ja"];
+      const params = new URLSearchParams(window.location.search);
+      const saved = localStorage.getItem("notchcalm_docs_lang");
+      const browser = (navigator.language || "en").slice(0, 2).toLowerCase();
+      let current = params.get("lang") || saved || (supported.includes(browser) ? browser : "en");
+      if (!supported.includes(current)) current = "en";
+
+      function apply(lang) {
+        current = lang;
+        localStorage.setItem("notchcalm_docs_lang", lang);
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.classList.toggle("show", el.getAttribute("data-lang") === lang);
+        });
+        document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-set-lang") === lang);
+        });
+      }
+
+      document.querySelectorAll("[data-set-lang]").forEach(function (btn) {
+        btn.addEventListener("click", function () { apply(btn.getAttribute("data-set-lang")); });
+      });
+      apply(current);
+    })();
+  </script>
+</body>
+</html>
